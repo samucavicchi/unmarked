@@ -53,7 +53,7 @@ exports.handler = async (event) => {
                 <tr>
                   <td style="padding:18px 0;border-bottom:1px solid rgba(201,185,154,0.1);">
                     <span style="font-size:8px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#C4855A;display:block;margin-bottom:5px;">Data</span>
-                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">17 Dicembre 2026 · ore 20:00</span>
+                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">17 Dicembre 2026 · ore 21:30 (secondo spettacolo, da confermare)</span><br/><span style="font-size:12px;font-weight:300;color:rgba(250,250,248,0.5);">oppure ore 20:00, se si libera un posto nel primo</span>
                   </td>
                 </tr>
                 <tr>
