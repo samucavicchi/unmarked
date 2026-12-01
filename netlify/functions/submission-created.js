@@ -1,10 +1,86 @@
 // Netlify trigger automatico su ogni submission di un Form Netlify
 // Viene eseguita ogni volta che qualcuno invia un form sul sito.
-// Gestisce solo il form "northern-line-premier".
+// Gestisce i form "northern-line-premier" e "northern-line-locandina".
+
+const PREZZO_LOCANDINA = 5;
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Conferma di prenotazione della locandina di Northern Line
+async function confermaLocandina(d) {
+  const email = String(d.email || '').trim();
+  if (!email.includes('@')) return { statusCode: 200, body: 'no email' };
+  const nome = esc(d.nome);
+  const copie = Math.min(5, Math.max(1, parseInt(d.copie, 10) || 1));
+  const totale = copie * PREZZO_LOCANDINA;
+  const riga = (label, val, ultima) => `
+                <tr>
+                  <td style="padding:18px 0;${ultima ? '' : 'border-bottom:1px solid rgba(201,185,154,0.1);'}">
+                    <span style="font-size:8px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#C4855A;display:block;margin-bottom:5px;">${label}</span>
+                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">${val}</span>
+                  </td>
+                </tr>`;
+  const html = `
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /></head>
+<body style="margin:0;padding:0;background:#0E0C0A;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#0E0C0A;padding:48px 0;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
+        <tr><td style="padding:0 40px 40px;text-align:center;">
+          <span style="font-family:Georgia,serif;font-size:20px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:#FAFAF8;">UNMARKED<span style="color:#C4855A;">.</span></span>
+        </td></tr>
+        <tr><td style="background:#161310;border:1px solid rgba(201,185,154,0.12);padding:48px 40px;">
+          <p style="font-size:9px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:#C4855A;margin:0 0 20px;">Northern Line · Locandina</p>
+          <h1 style="font-family:Georgia,serif;font-size:28px;font-weight:400;font-style:italic;color:#FAFAF8;margin:0 0 24px;line-height:1.2;">Grazie, è tua.</h1>
+          <p style="font-size:14px;font-weight:300;color:rgba(250,250,248,0.6);line-height:1.8;margin:0 0 32px;">
+            Ciao ${nome},<br/><br/>
+            abbiamo ricevuto la tua prenotazione della locandina di <em>Northern Line</em>. La trovi pronta in sala la sera della première, a tuo nome.<br/><br/>
+            Grazie davvero: progetti come questo li portiamo avanti quasi da soli, e ogni locandina ci aiuta a partire per la prossima storia.
+          </p>
+          <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid rgba(201,185,154,0.15);border-bottom:1px solid rgba(201,185,154,0.15);margin-bottom:32px;">
+            ${riga('La tua prenotazione', `${copie} ${copie === 1 ? 'locandina' : 'locandine'} A3 · ${totale} €`)}
+            ${riga('Ritiro', '17 dicembre 2026 · Sala Martinovich, Bassano del Grappa')}
+            ${riga('Pagamento', 'Al ritiro: in contanti, PayPal o Revolut', true)}
+          </table>
+          <p style="font-size:13px;font-weight:300;color:rgba(250,250,248,0.4);line-height:1.75;margin:0;">
+            La fattura elettronica la emettiamo con i dati che ci hai lasciato.<br/>Per qualsiasi cosa rispondi pure a questa mail.<br/><br/>
+            A presto,<br/>
+            <span style="color:rgba(250,250,248,0.6);">Samuele &amp; Alice · Unmarked</span>
+          </p>
+        </td></tr>
+        <tr><td style="padding:28px 40px;text-align:center;">
+          <p style="font-size:10px;font-weight:300;color:rgba(250,250,248,0.18);letter-spacing:0.05em;margin:0;">unmarked.it &nbsp;·&nbsp; hello@unmarked.it</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'Unmarked', email: 'hello@unmarked.it' },
+      to: [{ email, name: `${d.nome || ''} ${d.cognome || ''}`.trim() || email }],
+      subject: 'La tua locandina di Northern Line è prenotata',
+      htmlContent: html,
+    }),
+  });
+  if (!res.ok) {
+    console.error('Brevo error (locandina):', await res.text());
+    return { statusCode: 500, body: 'Email error' };
+  }
+  return { statusCode: 200, body: 'ok' };
+}
 
 exports.handler = async (event) => {
   try {
     const payload = JSON.parse(event.body).payload;
+
+    if (payload.form_name === 'northern-line-locandina') {
+      return await confermaLocandina(payload.data);
+    }
 
     // Ignora tutti gli altri form
     if (payload.form_name !== 'northern-line-premier') {
