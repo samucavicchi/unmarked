@@ -27,7 +27,7 @@ exports.handler = async (event) => {
   }
 
   const API_KEY = process.env.BREVO_API_KEY;
-  const SENDER_EMAIL = process.env.SENDER_EMAIL || 'adventures@unmarked.it';
+  const SENDER_EMAIL = process.env.SENDER_EMAIL || 'hello@unmarked.it';
   const SENDER_NAME  = 'Unmarked';
 
   try {
