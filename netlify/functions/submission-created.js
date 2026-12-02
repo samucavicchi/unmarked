@@ -5,6 +5,31 @@
 const PREZZO_LOCANDINA = 5;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Avviso interno a hello@ con tutti i dati del form (richiesta di Samu, 02/12/2026).
+// Rispondendo alla mail si scrive direttamente a chi ha compilato il form.
+const ETICHETTE = { nome: 'Nome', cognome: 'Cognome', email: 'Email', telefono: 'Telefono', copie: 'Copie', codice_fiscale: 'Codice fiscale',
+  indirizzo: 'Indirizzo', cap: 'CAP', citta: 'Città', provincia: 'Provincia', partecipanti: 'Partecipanti', stato: 'Stato' };
+async function avvisoInterno(oggetto, intro, d) {
+  try {
+    const righe = Object.entries(d || {}).filter(([k, v]) => !['bot-field', 'privacy', 'ip', 'user_agent', 'referrer'].includes(k) && String(v ?? '').trim())
+      .map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#777;font-size:13px;white-space:nowrap;vertical-align:top;">${esc(ETICHETTE[k] || k)}</td><td style="padding:6px 0;font-size:14px;color:#111;">${esc(v)}</td></tr>`).join('');
+    const email = String(d.email || '').trim();
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'Sito Unmarked', email: 'hello@unmarked.it' },
+        to: [{ email: 'hello@unmarked.it', name: 'Unmarked' }],
+        ...(email.includes('@') ? { replyTo: { email, name: `${d.nome || ''} ${d.cognome || ''}`.trim() || email } } : {}),
+        subject: oggetto,
+        tags: ['avviso-interno'],
+        htmlContent: `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:560px;"><p style="font-size:15px;color:#111;margin:0 0 14px;">${esc(intro)}</p><table cellpadding="0" cellspacing="0">${righe}</table><p style="font-size:12px;color:#999;margin-top:18px;">Ricevuto il ${new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' })}. Rispondi a questa mail per scrivere direttamente a chi ha compilato il form. Tutte le richieste: Netlify → Forms.</p></div>`,
+      }),
+    });
+    if (!res.ok) console.error('Brevo error (avviso interno):', await res.text());
+  } catch (e) { console.error('avviso interno:', e); }
+}
+
 // Conferma di prenotazione della locandina di Northern Line
 async function confermaLocandina(d) {
   const email = String(d.email || '').trim();
@@ -79,6 +104,9 @@ exports.handler = async (event) => {
     const payload = JSON.parse(event.body).payload;
 
     if (payload.form_name === 'northern-line-locandina') {
+      const d = payload.data || {};
+      await avvisoInterno(`Nuova locandina: ${d.nome || ''} ${d.cognome || ''} · ${d.copie || 1} ${String(d.copie) === '1' || !d.copie ? 'copia' : 'copie'}`.replace(/\s+/g, ' '),
+        'Qualcuno ha prenotato la locandina di Northern Line. Ecco i dati:', d);
       return await confermaLocandina(payload.data);
     }
 
@@ -91,6 +119,8 @@ exports.handler = async (event) => {
     const nomeCompleto = `${nome} ${cognome}`;
     const posti = partecipanti === '1' ? '1 persona' : `${partecipanti} persone`;
     const isListaAttesa = stato === 'lista-attesa';
+    await avvisoInterno(`${isListaAttesa ? 'Lista d\'attesa' : 'Nuovo iscritto'} première: ${nomeCompleto} · ${posti}`,
+      isListaAttesa ? 'Nuova iscrizione alla lista d\'attesa della première di Northern Line:' : 'Nuova iscrizione alla première di Northern Line (posto confermato):', payload.data);
 
     const htmlEmail = isListaAttesa ? `
 <!DOCTYPE html>
