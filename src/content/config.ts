@@ -77,6 +77,9 @@ const itinerari = defineCollection({
       description: z.string(),
       tip: z.string().optional(),
       price: z.string().optional(),
+      // 06/12/2026: posizione facoltativa → compare come pin sulla mappa nella sua categoria
+      lat: z.preprocess(v => (v === '' || v === null) ? undefined : v, z.number().optional()),
+      lng: z.preprocess(v => (v === '' || v === null) ? undefined : v, z.number().optional()),
     });
     // Sotto-schema per item di "Mainstream check" (Step B)
     const msItem = z.object({
@@ -173,6 +176,9 @@ const itinerari = defineCollection({
             lng: z.number(),
             label: z.string(),
             dayNumber: z.number().int().optional(),
+            // 06/12/2026: pin per categoria (niente più percorso numerato)
+            category: z.enum(['vedere', 'dormire', 'mangiare', 'esperienze', 'logistica']).default('vedere'),
+            note: z.string().optional(),
           })
         )
         .default([]),

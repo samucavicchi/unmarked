@@ -153,6 +153,7 @@ mapMarkers:
     lng: -16.7781
     label: Aeroporto · Santa Cruz
     dayNumber: 1
+    category: logistica
   - lat: 32.7425
     lng: -16.702
     label: Ponta de São Lourenço
