@@ -1,0 +1,130 @@
+---
+// /start — porta d'ingresso unica (piano lead generation, 07/12/2026).
+// Link in bio, risposte automatiche ai commenti, YouTube, QR agli eventi: tutto porta qui.
+// ?fonte=xxx (es. reel-namibia) viene salvato nel contatto per sapere da dove arriva.
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const INTERESSI = [
+  { k: 'viaggi', l: 'Viaggi fotografici', d: 'Partenze, posti liberi, liste d’attesa' },
+  { k: 'fotografia', l: 'Fotografia e video', d: 'Spot, luce, kit, tecnica sul campo' },
+  { k: 'shop', l: 'Field Goods', d: 'Oggetti da viaggio incisi a mano, i drop in anteprima' },
+  { k: 'film', l: 'Film e serie', d: 'Documentari, première, episodi YouTube' },
+];
+const DESTINAZIONI = [
+  { k: 'namibia', l: 'Namibia' },
+  { k: 'islanda', l: 'Islanda' },
+  { k: 'africa', l: 'Uganda e Africa' },
+  { k: 'nord', l: 'Lofoten e Nord' },
+];
+---
+
+<BaseLayout title="Entra in Unmarked" description="Viaggi fotografici, spot non segnati sulle mappe, film e oggetti da viaggio. Scegli cosa ti interessa: ti scriviamo solo di quello.">
+  <main class="st">
+    <section class="st-hero">
+      <div class="st-kicker">Unmarked</div>
+      <h1 class="st-title">I posti che non trovi<br /><em>sulle mappe</em></h1>
+      <p class="st-sub">Scegli cosa ti interessa. Ti scriviamo solo di quello, ogni due settimane circa. Niente spam, ti cancelli con un clic.</p>
+    </section>
+
+    <form class="st-form" id="st-form" novalidate>
+      <fieldset class="st-group">
+        <legend>Cosa ti interessa</legend>
+        <div class="st-cards">
+          {INTERESSI.map((x) => (
+            <label class="st-card">
+              <input type="checkbox" name="interessi" value={x.k} />
+              <span class="st-card-l">{x.l}</span>
+              <span class="st-card-d">{x.d}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="st-group st-dest" id="st-dest" hidden>
+        <legend>Dove sogni di andare</legend>
+        <div class="st-chips">
+          {DESTINAZIONI.map((x) => (
+            <label class="st-chip"><input type="checkbox" name="interessi" value={x.k} /><span>{x.l}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="st-fields">
+        <input class="st-in" type="text" name="nome" placeholder="Nome" autocomplete="given-name" />
+        <input class="st-in" type="email" name="email" placeholder="La tua email" autocomplete="email" required />
+        <input type="text" name="sito" class="st-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+      <label class="st-ok"><input type="checkbox" name="consenso" required /> <span>Acconsento a ricevere le email di Unmarked. Ho letto la <a href="/privacy">privacy</a>.</span></label>
+      <button class="st-btn" type="submit">Iscrivimi</button>
+      <p class="st-msg" id="st-msg" role="status"></p>
+    </form>
+
+    <section class="st-done" id="st-done" hidden>
+      <h2>Controlla la posta</h2>
+      <p>Ti abbiamo mandato una mail per confermare l'iscrizione. Un clic e sei dentro. Se non la trovi, guarda in Promozioni o Spam.</p>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('st-form'); if (!f) return;
+      var dest = document.getElementById('st-dest'), msg = document.getElementById('st-msg');
+      var fonte = new URLSearchParams(location.search).get('fonte') || 'start';
+      f.querySelector('input[value="viaggi"]').addEventListener('change', function (e) { dest.hidden = !e.target.checked; });
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var d = new FormData(f), email = String(d.get('email') || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Controlla l’email.'; return; }
+        if (!d.get('consenso')) { msg.textContent = 'Spunta il consenso per poterti scrivere.'; return; }
+        var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = '';
+        try {
+          var r = await fetch('/.netlify/functions/start-subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ email: email, nome: d.get('nome'), interessi: d.getAll('interessi'), consenso: true, fonte: fonte, sito: d.get('sito') }) });
+          var j = await r.json().catch(function () { return {}; });
+          if (r.ok && j.success) { f.hidden = true; document.getElementById('st-done').hidden = false; }
+          else { msg.textContent = j.error || 'Qualcosa è andato storto, riprova.'; btn.disabled = false; }
+        } catch (err) { msg.textContent = 'Connessione assente, riprova.'; btn.disabled = false; }
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .st { max-width: 760px; margin: 0 auto; padding: 140px 24px 100px; }
+  .st-hero { padding: 0; margin: 0; }
+  .st-kicker { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); margin-bottom: 18px; }
+  .st-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(38px, 6vw, 60px); line-height: 1.05; color: var(--dark); }
+  .st-title em { font-style: italic; color: var(--terra); }
+  .st-sub { margin: 22px 0 48px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--muted); max-width: 520px; }
+  .st-group { border: 0; padding: 0; margin: 0 0 32px; }
+  .st-group legend { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .st-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .st-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--beige); border-radius: 3px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .st-card input, .st-chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .st-card-l { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 400; color: var(--dark); }
+  .st-card-d { font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.5; }
+  .st-card:has(input:checked) { border-color: var(--terra); background: rgba(196,133,90,0.07); }
+  .st-card:has(input:checked)::after { content: '✓'; position: absolute; top: 14px; right: 16px; color: var(--terra); font-size: 14px; }
+  .st-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .st-chip { position: relative; cursor: pointer; }
+  .st-chip span { display: inline-block; padding: 9px 16px; border: 1px solid var(--beige); border-radius: 20px; font-size: 13px; font-weight: 300; color: var(--dark); transition: all .2s; }
+  .st-chip input:checked + span { border-color: var(--terra); background: var(--terra); color: #fff; }
+  .st-fields { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; margin-bottom: 16px; }
+  .st-in { padding: 15px 16px; border: 1px solid var(--beige); border-radius: 3px; background: #fff; font: 300 15px 'Inter', sans-serif; color: var(--dark); outline: none; }
+  .st-in:focus { border-color: var(--terra); }
+  .st-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .st-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.6; margin-bottom: 26px; cursor: pointer; }
+  .st-ok input { margin-top: 3px; accent-color: #C4855A; }
+  .st-ok a { color: var(--terra); }
+  .st-btn { width: 100%; padding: 18px; border: 0; border-radius: 3px; background: var(--dark); color: #fff; font: 400 11px 'Inter', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+  .st-btn:hover { background: var(--terra); }
+  .st-btn:disabled { opacity: .5; cursor: default; }
+  .st-msg { margin-top: 14px; font-size: 13px; color: #a4553a; min-height: 1em; }
+  .st-done h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 36px; color: var(--dark); margin-bottom: 12px; }
+  .st-done p { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+  @media (max-width: 600px) {
+    .st { padding: 110px 20px 80px; }
+    .st-cards, .st-fields { grid-template-columns: 1fr; }
+  }
+</style>

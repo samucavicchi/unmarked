@@ -1,0 +1,27 @@
+---
+// Dopo il clic nella mail di conferma (Brevo redirectionUrl)
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Sei dentro · Unmarked">
+  <main class="gr">
+    <div class="gr-kicker">Iscrizione confermata</div>
+    <h1 class="gr-title">Sei dentro.</h1>
+    <p class="gr-sub">Tra poco ti arriva la prima mail: chi siamo, come viaggiamo e cosa ti manderemo. Nel frattempo, da qui puoi iniziare.</p>
+    <div class="gr-links">
+      <a href="/destinazioni">I posti non segnati sulle mappe →</a>
+      <a href="/itinerari">Gli itinerari →</a>
+      <a href="https://travelunmarked.it">I viaggi fotografici →</a>
+      <a href="https://www.instagram.com/samuele_cavicchi/">Instagram →</a>
+    </div>
+  </main>
+</BaseLayout>
+<style>
+  .gr { max-width: 640px; margin: 0 auto; padding: 160px 24px 120px; }
+  .gr-kicker { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); margin-bottom: 18px; }
+  .gr-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(44px, 7vw, 68px); color: var(--dark); line-height: 1; }
+  .gr-sub { margin: 24px 0 40px; font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+  .gr-links { display: flex; flex-direction: column; border-top: 1px solid var(--beige); }
+  .gr-links a { padding: 18px 0; border-bottom: 1px solid var(--beige); font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--dark); text-decoration: none; transition: color .2s, padding .2s; }
+  .gr-links a:hover { color: var(--terra); padding-left: 8px; }
+</style>

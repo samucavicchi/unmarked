@@ -181,7 +181,8 @@
   const popup = document.getElementById('nl-popup');
   const closeBtn = popup?.querySelector('.nl-popup-close');
 
-  setTimeout(() => {
+  // niente popup sulla pagina d'iscrizione /start (07/12/2026)
+  if (!location.pathname.startsWith('/start')) setTimeout(() => {
     popup?.classList.add('is-visible');
     popup?.setAttribute('aria-hidden', 'false');
   }, 8000);
