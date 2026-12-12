@@ -1,6 +1,7 @@
 ---
 import { features } from '../../data/features';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MuroEmail from '../../components/MuroEmail.astro';
 import DestinazioneCard from '../../components/DestinazioneCard.astro';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
@@ -93,6 +94,8 @@ const bodyText2Html = data.bodyText2 ? await marked(data.bodyText2) : '';
     <div class="article-body">
       <Content />
     </div>
+
+    {data.muroEmail && <MuroEmail />}
 
     <!-- INTERLUDIO foto full-screen -->
     {data.interludeImage && (

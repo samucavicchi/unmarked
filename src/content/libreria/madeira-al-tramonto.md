@@ -10,6 +10,7 @@ coverImageAlt: Muschio e piccole piante grasse sulla roccia di Madeira
 excerpt: Tutti vanno all'Arieiro all'alba. Al tramonto, lassù, non c'è nessuno. Tre cose che abbiamo imparato su Madeira girandola al contrario.
 publishDate: 2026-11-30
 featured: false
+muroEmail: true
 seoMetaDescription: "Madeira fuori dai soliti giri: le vette al tramonto, le funivie di Achadas da Cruz e Rocha do Navio, la foresta del Fanal nella nebbia."
 pullQuote: All'alba sull'Arieiro c'è la fila. Al tramonto non c'è nessuno.
 essentialToKnow:

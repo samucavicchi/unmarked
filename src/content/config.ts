@@ -17,6 +17,7 @@ const libreria = defineCollection({
       excerpt: z.string(),
       publishDate: z.date(),
       featured: z.boolean().default(false),
+      muroEmail: z.boolean().default(false), // articolo leggibile solo lasciando la mail
       seoMetaDescription: z.string().optional(),
 
       // Wow pack: arricchimento editoriale opzionale
