@@ -72,7 +72,7 @@ const formatDateShort = (date) =>
 
 <BaseLayout
   title="Unmarked — Luoghi che non trovi sulle guide"
-  description="Reportage fotografici, itinerari premium e racconti dai posti che non trovi sulle guide."
+  description={features.itinerari ? 'Reportage fotografici, itinerari premium e racconti dai posti che non trovi sulle guide.' : 'Reportage fotografici, film e racconti dai posti che non trovi sulle guide.'}
 >
   <Hero />
 
@@ -210,7 +210,8 @@ const formatDateShort = (date) =>
   </div>
   )}
 
-  <!-- SPOTSBOOK TEASER -->
+  <!-- SPOTSBOOK TEASER (nascosto se features.spotsbook = false) -->
+  {features.spotsbook && (
   <section class="sb-teaser">
     <div id="sb-teaser-map" class="sb-teaser-map"></div>
     <div class="sb-teaser-fade-l"></div>
@@ -222,6 +223,7 @@ const formatDateShort = (date) =>
       <a href="/spotsbook" class="sb-teaser-btn">{features.pro ? 'Sblocca lo Spotsbook' : 'Scopri lo Spotsbook'}</a>
     </div>
   </section>
+  )}
 
   <script define:vars={{ spotsbookLocations }}>
     (function() {
@@ -309,7 +311,8 @@ const formatDateShort = (date) =>
     )}
   </section>
 
-  <!-- SHOP (placeholder) -->
+  <!-- SHOP (nascosto se features.shop = false) -->
+  {features.shop && (
   <section>
     <div class="sec-head">
       <h2 class="sec-title">Shop</h2>
@@ -348,6 +351,7 @@ const formatDateShort = (date) =>
       </div>
     </div>
   </section>
+  )}
 
   <Newsletter />
 </BaseLayout>

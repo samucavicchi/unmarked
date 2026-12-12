@@ -2,6 +2,7 @@
 // Dopo il clic nella mail di conferma (Brevo redirectionUrl)
 export const prerender = true;
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { features } from '../../data/features';
 ---
 <BaseLayout title="Sei dentro · Unmarked">
   <main class="gr">
@@ -10,7 +11,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <p class="gr-sub">Tra poco ti arriva la prima mail: chi siamo, come viaggiamo e cosa ti manderemo. Nel frattempo, da qui puoi iniziare.</p>
     <div class="gr-links">
       <a href="/destinazioni">I posti non segnati sulle mappe →</a>
-      <a href="/itinerari">Gli itinerari →</a>
+      {features.itinerari && <a href="/itinerari">Gli itinerari →</a>}
       <a href="https://travelunmarked.it">I viaggi fotografici →</a>
       <a href="https://www.instagram.com/samuele_cavicchi/">Instagram →</a>
     </div>

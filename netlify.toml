@@ -40,3 +40,27 @@
   to = "/"
   status = 302
   force = true
+
+[[redirects]]
+  from = "/shop"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/shop/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/spotsbook"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/spotsbook/*"
+  to = "/"
+  status = 302
+  force = true

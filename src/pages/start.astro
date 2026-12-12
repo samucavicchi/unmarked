@@ -4,13 +4,14 @@
 // ?fonte=xxx (es. reel-namibia) viene salvato nel contatto per sapere da dove arriva.
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { features } from '../data/features';
 
 const INTERESSI = [
   { k: 'viaggi', l: 'Viaggi fotografici', d: 'Partenze, posti liberi, liste d’attesa' },
   { k: 'fotografia', l: 'Fotografia e video', d: 'Spot, luce, kit, tecnica sul campo' },
   { k: 'shop', l: 'Field Goods', d: 'Oggetti da viaggio incisi a mano, i drop in anteprima' },
   { k: 'film', l: 'Film e serie', d: 'Documentari, première, episodi YouTube' },
-];
+].filter((i) => features.shop || i.k !== 'shop');
 const DESTINAZIONI = [
   { k: 'namibia', l: 'Namibia' },
   { k: 'islanda', l: 'Islanda' },

@@ -7,9 +7,11 @@
 // vengono rediretti alla home da netlify.toml.
 
 export const features = {
-  itinerari: true, // TEMP anteprima Jarvis   // sezione Itinerari (archivi, pagine, acquisto singolo)
+  itinerari: false,   // sezione Itinerari (archivi, pagine, acquisto singolo)
   consulenze: false,  // pagina Consulenze
   pro: false,         // abbonamento Unmarked Pro: /pro, checkout abbonamento, Spotsbook completo.
                       //   Con false lo Spotsbook mostra solo il teaser "in arrivo" + newsletter.
+  shop: false,        // e-commerce /shop (+ blocco Shop in homepage)
+  spotsbook: false,   // /spotsbook, teaser in homepage e popup
   account: false,     // login Clerk: "Accedi"/account in navbar, /sign-in, /sign-up, /account
 };

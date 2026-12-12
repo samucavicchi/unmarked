@@ -24,11 +24,15 @@ const safeClerkMiddleware = defineMiddleware(async (context, next) => {
 const ITINERARIO_SSR = /^\/itinerari\/[^/.]+\/?$/;
 const PRO_SSR = /^\/pro\/?$/;
 const ACCOUNT_SSR = /^\/(sign-in|sign-up|account)(\/.*)?$/;
+const SHOP_SSR = /^\/shop(\/.*)?$/;
+const SPOTSBOOK_SSR = /^\/spotsbook\/?$/;
 const hiddenSections = defineMiddleware(async (context, next) => {
   const p = context.url.pathname;
   if (
     (!features.itinerari && ITINERARIO_SSR.test(p)) ||
     (!features.pro && PRO_SSR.test(p)) ||
+    (!features.shop && SHOP_SSR.test(p)) ||
+    (!features.spotsbook && SPOTSBOOK_SSR.test(p)) ||
     (!features.account && ACCOUNT_SSR.test(p))
   ) {
     return context.redirect('/', 302);
