@@ -1,0 +1,114 @@
+---
+// /namibia-in-diretta — landing di iscrizione "Segui la Namibia con Unmarked" (13/12/2026)
+// Testi e consensi scritti da Alice (doc "Landing page e informativa privacy"): due caselle separate,
+// la prima obbligatoria (iscrizione gratuita + diario Namibia + contenuti editoriali), la seconda facoltativa (marketing).
+// Invio a /.netlify/functions/namibia-subscribe. ?fonte=xxx (es. meta-f4, ig-bio) viene salvato nel contatto.
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import hero from '../assets/articoli/namibia-deadvlei-minimal.jpg';
+---
+
+<BaseLayout title="Segui la Namibia con Unmarked" description="Dal 21 dicembre al 4 gennaio, ogni sera, il diario del nostro viaggio in Namibia nella tua mail. Iscrizione gratuita." ogImage="/portfolio/namibia-cover.jpg">
+  <main class="nd">
+    <section class="nd-hero">
+      <Image src={hero} alt="Deadvlei: alberi secchi davanti alla duna rossa" widths={[900, 1600, 2400]} sizes="100vw" class="nd-img" loading="eager" />
+      <div class="nd-hero-t">
+        <div class="nd-kicker">Namibia in diretta · 21 dicembre – 4 gennaio</div>
+        <h1 class="nd-title">Segui la Namibia<br /><em>con Unmarked</em></h1>
+      </div>
+    </section>
+
+    <section class="nd-body">
+      <p class="nd-sub">Iscriviti gratuitamente ad Unmarked per ricevere il diario del viaggio in Namibia e accedere a contenuti editoriali gratuiti di viaggio, presenti e futuri.</p>
+      <ul class="nd-cosa">
+        <li><b>Ogni sera, per due settimane</b>: le foto migliori della giornata e com'è andata davvero, scritto da noi.</li>
+        <li><b>Dune, canyon, strade sterrate, notti sotto le stelle</b>: dal deserto alla tua mail.</li>
+        <li><b>Gratis</b>: ti cancelli quando vuoi, con un clic.</li>
+      </ul>
+
+      <form class="nd-form" id="nd-form" novalidate>
+        <div class="nd-fields">
+          <input class="nd-in" type="text" name="nome" placeholder="Nome" autocomplete="given-name" required />
+          <input class="nd-in" type="text" name="cognome" placeholder="Cognome" autocomplete="family-name" required />
+          <input class="nd-in nd-mail" type="email" name="email" placeholder="La tua email" autocomplete="email" required />
+          <input type="text" name="sito" class="nd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </div>
+        <label class="nd-ok"><input type="checkbox" name="iscrizione" required /> <span>Chiedo di iscrivermi gratuitamente ad Unmarked per ricevere via email il diario del viaggio in Namibia e, successivamente, altri contenuti editoriali gratuiti di viaggio pubblicati da Unmarked, nonché per accedere ai contenuti gratuiti disponibili nell’area riservata del sito. <i>(obbligatorio)</i></span></label>
+        <label class="nd-ok"><input type="checkbox" name="marketing" /> <span>Acconsento a ricevere via email comunicazioni commerciali e di marketing relative a servizi, prodotti, iniziative, progetti ed eventuali offerte promosse da Unmarked. <i>(facoltativo)</i></span></label>
+        <button class="nd-btn" type="submit">Iscriviti gratuitamente a Unmarked</button>
+        <p class="nd-msg" id="nd-msg" role="status"></p>
+        <p class="nd-priv">I dati inseriti saranno trattati da Samuele Cavicchi, titolare di Unmarked, per gestire la tua iscrizione gratuita ad Unmarked, inviarti il diario del viaggio in Namibia, consentirti l’accesso ai contenuti gratuiti del sito e inviarti successivi contenuti editoriali gratuiti di viaggio. Solo con consenso separato utilizzeremo la tua e-mail anche per comunicazioni commerciali e di marketing. Potrai revocare i consensi in qualsiasi momento con la stessa facilità con cui li hai prestati. <a href="/privacy-iscrizione" target="_blank" rel="noopener">Informativa privacy completa</a>.</p>
+      </form>
+
+      <section class="nd-done" id="nd-done" hidden>
+        <div class="nd-kicker">Sei a bordo</div>
+        <h2>Ci vediamo nel deserto.</h2>
+        <p>Ti abbiamo appena scritto: controlla la posta (e, se non la trovi, Promozioni o Spam). La prima cartolina dalla Namibia arriva la sera del 21 dicembre.</p>
+      </section>
+    </section>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('nd-form'); if (!f) return;
+      var msg = document.getElementById('nd-msg');
+      var fonte = new URLSearchParams(location.search).get('fonte') || 'landing';
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var d = new FormData(f), email = String(d.get('email') || '').trim();
+        var nome = String(d.get('nome') || '').trim(), cognome = String(d.get('cognome') || '').trim();
+        if (!nome || !cognome) { msg.textContent = 'Scrivi nome e cognome.'; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Controlla l’email.'; return; }
+        if (!d.get('iscrizione')) { msg.textContent = 'Per iscriverti spunta la prima casella.'; return; }
+        var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = '';
+        try {
+          var r = await fetch('/.netlify/functions/namibia-subscribe', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ email: email, nome: nome, cognome: cognome, iscrizione: true, marketing: !!d.get('marketing'), fonte: fonte, sito: d.get('sito') }) });
+          var j = await r.json().catch(function () { return {}; });
+          if (r.ok && j.success) { f.hidden = true; document.getElementById('nd-done').hidden = false; document.getElementById('nd-done').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          else { msg.textContent = j.error || 'Qualcosa è andato storto, riprova.'; btn.disabled = false; }
+        } catch (err) { msg.textContent = 'Connessione assente, riprova.'; btn.disabled = false; }
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .nd-hero { position: relative; height: min(78vh, 720px); min-height: 440px; overflow: hidden; background: #0E0C0A; }
+  .nd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+  .nd-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,12,10,.15) 40%, rgba(14,12,10,.75)); }
+  .nd-hero-t { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 24px 54px; }
+  .nd-kicker { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
+  .nd-hero .nd-kicker { color: #E8C9A6; }
+  .nd-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(42px, 7vw, 76px); line-height: 1.02; color: #FAFAF8; }
+  .nd-title em { font-style: italic; color: #E8C9A6; }
+  .nd-body { max-width: 760px; margin: 0 auto; padding: 48px 24px 100px; }
+  .nd-sub { font-size: 17px; font-weight: 300; line-height: 1.7; color: var(--dark); margin-bottom: 26px; }
+  .nd-cosa { list-style: none; padding: 0; margin: 0 0 40px; border-top: 1px solid var(--beige); }
+  .nd-cosa li { padding: 14px 0; border-bottom: 1px solid var(--beige); font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--muted); }
+  .nd-cosa b { font-weight: 500; color: var(--dark); }
+  .nd-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .nd-mail { grid-column: 1 / -1; }
+  .nd-in { padding: 15px 16px; border: 1px solid var(--beige); border-radius: 3px; background: #fff; font: 300 15px 'Inter', sans-serif; color: var(--dark); outline: none; }
+  .nd-in:focus { border-color: var(--terra); }
+  .nd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .nd-ok { display: flex; gap: 12px; align-items: flex-start; font-size: 12.5px; font-weight: 300; color: var(--muted); line-height: 1.6; margin-bottom: 16px; cursor: pointer; }
+  .nd-ok input { margin-top: 4px; accent-color: #C4855A; flex: none; width: 16px; height: 16px; }
+  .nd-ok i { opacity: .7; }
+  .nd-btn { width: 100%; margin-top: 12px; padding: 18px; border: 0; border-radius: 3px; background: var(--dark); color: #fff; font: 400 11px 'Inter', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+  .nd-btn:hover { background: var(--terra); }
+  .nd-btn:disabled { opacity: .5; cursor: default; }
+  .nd-msg { margin-top: 14px; font-size: 13px; color: #a4553a; min-height: 1em; }
+  .nd-priv { margin-top: 18px; font-size: 11px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+  .nd-priv a { color: var(--terra); }
+  .nd-done { padding: 20px 0; }
+  .nd-done h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 40px; color: var(--dark); margin-bottom: 12px; }
+  .nd-done p { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.7; }
+  @media (max-width: 600px) {
+    .nd-hero { height: 58vh; min-height: 380px; }
+    .nd-img { object-position: 50% 55%; }
+    .nd-body { padding: 36px 20px 80px; }
+    .nd-fields { grid-template-columns: 1fr; }
+  }
+</style>

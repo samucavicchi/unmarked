@@ -181,8 +181,8 @@
   const popup = document.getElementById('nl-popup');
   const closeBtn = popup?.querySelector('.nl-popup-close');
 
-  // niente popup sulla pagina d'iscrizione /start (07/12/2026)
-  if (!location.pathname.startsWith('/start')) setTimeout(() => {
+  // niente popup sulle pagine d'iscrizione /start (07/12/2026) e /namibia-in-diretta (13/12/2026)
+  if (!/^\/(start|namibia-in-diretta|privacy-iscrizione)/.test(location.pathname)) setTimeout(() => {
     popup?.classList.add('is-visible');
     popup?.setAttribute('aria-hidden', 'false');
   }, 8000);
