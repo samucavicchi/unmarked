@@ -118,7 +118,7 @@ exports.handler = async (event) => {
     const { nome, cognome, email, partecipanti, stato } = payload.data;
     const nomeCompleto = `${nome} ${cognome}`;
     const posti = partecipanti === '1' ? '1 persona' : `${partecipanti} persone`;
-    const isListaAttesa = stato === 'lista-attesa';
+    const isListaAttesa = String(stato || '').startsWith('lista-attesa');
     await avvisoInterno(`${isListaAttesa ? 'Lista d\'attesa' : 'Nuovo iscritto'} première: ${nomeCompleto} · ${posti}`,
       isListaAttesa ? 'Nuova iscrizione alla lista d\'attesa della première di Northern Line:' : 'Nuova iscrizione alla première di Northern Line (posto confermato):', payload.data);
 
@@ -144,28 +144,27 @@ exports.handler = async (event) => {
           <tr>
             <td style="background:#161310;border:1px solid rgba(201,185,154,0.12);padding:48px 40px;">
               <p style="font-size:9px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:#C4855A;margin:0 0 20px;">
-                Première · 17 Dicembre 2026
+                Northern Line · 2027
               </p>
               <h1 style="font-family:Georgia,serif;font-size:28px;font-weight:400;font-style:italic;color:#FAFAF8;margin:0 0 24px;line-height:1.2;">
                 Sei in lista d'attesa.
               </h1>
               <p style="font-size:14px;font-weight:300;color:rgba(250,250,248,0.6);line-height:1.8;margin:0 0 32px;">
                 Ciao ${nome},<br/><br/>
-                la sala è al completo, ma abbiamo registrato la tua iscrizione alla lista d'attesa per la première di <em>Northern Line</em>.<br/><br/>
-                Se qualcuno disdice il primo spettacolo (ore 20:00), il posto viene assegnato in ordine di iscrizione.<br/><br/>
-                Se raggiungiamo 50 persone in lista, organizzeremo un <strong style="font-weight:400;">secondo spettacolo alle 21:30</strong>. Ti avviseremo non appena confermato.
+                la première del 17 dicembre è al completo, ma abbiamo registrato la tua iscrizione alla lista d'attesa per un <strong style="font-weight:400;">nuovo spettacolo di <em>Northern Line</em> nel 2027</strong>.<br/><br/>
+                Ti avviseremo via email non appena avremo la data.
               </p>
               <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid rgba(201,185,154,0.15);border-bottom:1px solid rgba(201,185,154,0.15);margin-bottom:32px;">
                 <tr>
                   <td style="padding:18px 0;border-bottom:1px solid rgba(201,185,154,0.1);">
                     <span style="font-size:8px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#C4855A;display:block;margin-bottom:5px;">Data</span>
-                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">17 Dicembre 2026 · ore 21:30 (secondo spettacolo, da confermare)</span><br/><span style="font-size:12px;font-weight:300;color:rgba(250,250,248,0.5);">oppure ore 20:00, se si libera un posto nel primo</span>
+                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">2027 · da definire</span>
                   </td>
                 </tr>
                 <tr>
                   <td style="padding:18px 0;border-bottom:1px solid rgba(201,185,154,0.1);">
                     <span style="font-size:8px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#C4855A;display:block;margin-bottom:5px;">Luogo</span>
-                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">Sala Martinovich · Bassano del Grappa</span>
+                    <span style="font-size:14px;font-weight:300;color:#FAFAF8;">Da definire</span>
                   </td>
                 </tr>
                 <tr>
@@ -275,7 +274,7 @@ exports.handler = async (event) => {
 </html>`;
 
     const subject = isListaAttesa
-      ? 'Lista d\'attesa — Northern Line, 17 dicembre'
+      ? 'Lista d\'attesa — Northern Line, nuovo spettacolo 2027'
       : 'Posto confermato — Northern Line, 17 dicembre';
 
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
