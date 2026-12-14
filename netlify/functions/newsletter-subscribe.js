@@ -3,7 +3,11 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
-  const { email } = JSON.parse(event.body || '{}');
+  const b = JSON.parse(event.body || '{}');
+  const email = String(b.email || '').trim();
+  // Consensi separati (dal muro degli articoli, 14/12/2026): MARKETING solo se spuntato; un "no" non cancella un sì dato prima.
+  const attributes = {};
+  if (b.marketing === true) attributes.MARKETING = true;  // (FONTE non si tocca: sovrascriverebbe quella di altre iscrizioni, es. annunci Namibia)
 
   if (!email || !email.includes('@')) {
     return {
@@ -22,6 +26,7 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         email,
+        ...(Object.keys(attributes).length ? { attributes } : {}),
         listIds: [6],
         updateEnabled: true,
       }),
