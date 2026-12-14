@@ -5,13 +5,13 @@ category: Destinazione
 country: Portogallo
 continent: Europa
 region: Madeira
-coverImage: ../../assets/articoli/madeira-provvisoria-cover.jpg
+coverImage: ../../assets/itinerari/madeira-al-tramonto/dji-20261121185400-0066-d-1mb.jpg
 coverImageAlt: Muschio e piccole piante grasse sulla roccia di Madeira
 excerpt: Tutti vanno all'Arieiro all'alba. Al tramonto, lassù, non c'è nessuno. Tre cose che abbiamo imparato su Madeira girandola al contrario.
 publishDate: 2026-11-30
 featured: false
 muroEmail: true
-seoMetaDescription: "Madeira fuori dai soliti giri: le vette al tramonto, le funivie di Achadas da Cruz e Rocha do Navio, la foresta del Fanal nella nebbia."
+seoMetaDescription: "Madeira fuori dai soliti giri: le vette al tramonto, le funivie di Achadas da Cruz e Rocha do Navio, le Levade senza traffico"
 pullQuote: All'alba sull'Arieiro c'è la fila. Al tramonto non c'è nessuno.
 essentialToKnow:
   - title: Quando andare
@@ -49,11 +49,11 @@ Noi l'abbiamo girata un po' a caso, e proprio per questo abbiamo scoperto che ba
 
 ## Le vette, ma al tramonto
 
-Il Pico do Arieiro è il posto dell'alba. Lo dicono tutte le guide, e infatti all'alba c'è la fila: bisogna prenotare con giorni di anticipo, si sale al buio in colonna e si guarda il sole insieme a centinaia di persone.
+Il Pico do Arieiro è il posto dell'alba. Lo dicono tutte le guide, e non sarebbe sbagliato, luce colorata, nuvole basse, sembra meraviglioso.  Infatti all'alba c'è la fila: bisogna prenotare con giorni di anticipo, si sale al buio in colonna e si guarda il sole insieme a centinaia di persone. Anche   a Novembre, per trovare uno slot nel sito di prenotazione, si deve guardare con un anticipo di 4/5 giorni.
 
 Al tramonto? Nessuno. Stesse creste, stesso mare di nuvole, una luce calda che scivola sulle rocce e il silenzio. Lo stesso vale per il Pico Ruivo, la vetta più alta dell'isola: un'ora di sentiero, e al tramonto in cima ci sei quasi solo tu.
 
-C'è solo un trucco: non provare a farle insieme. Il sentiero che le collega è famoso, ma chiude spesso, e infatti noi l'abbiamo trovato chiuso.
+C'è solo un trucco: non provare a farle insieme. Il sentiero che le collega è famoso, ma chiude spesso, e infatti noi l'abbiamo trovato chiuso. 
 
 ## Due funivie che scendono nel vuoto
 
