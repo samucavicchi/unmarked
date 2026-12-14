@@ -443,7 +443,7 @@ const curve = (salto: number) => {
 
   /* APERTURA */
   .article-apertura {
-    background: var(--curve-sx) left center / 560px 560px no-repeat, var(--curve-dx) right center / 560px 560px no-repeat, var(--dark);
+    background: var(--curve-sx) left center / min(560px, 50%) auto no-repeat, var(--curve-dx) right center / min(560px, 50%) auto no-repeat, var(--dark);
     border-bottom: 1px solid rgba(201,185,154,0.15);
   }
   .article-apertura-inner {
@@ -679,7 +679,7 @@ const curve = (salto: number) => {
   .article-pullquote {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    background: var(--curve-sx) left center / 560px 560px no-repeat, var(--curve-dx) right center / 560px 560px no-repeat, var(--dark);
+    background: var(--curve-sx) left center / min(560px, 50%) auto no-repeat, var(--curve-dx) right center / min(560px, 50%) auto no-repeat, var(--dark);
     padding: 80px 40px;
     margin-top: 0;
     margin-bottom: 80px;
@@ -1086,5 +1086,12 @@ const curve = (salto: number) => {
     .gallery-item img { height: 200px; }
     .related-grid { grid-template-columns: 1fr; }
     .cta-inner { grid-template-columns: 1fr; }
+  }
+
+  /* Telefono e tablet: una sola curva, in basso a destra e attenuata */
+  @media (max-width: 1100px) {
+    .article-apertura, .article-pullquote {
+      background: linear-gradient(rgba(26,24,20,0.6), rgba(26,24,20,0.6)), var(--curve-dx) right bottom / 300px 300px no-repeat, var(--dark);
+    }
   }
 </style>
