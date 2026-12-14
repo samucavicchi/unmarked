@@ -46,6 +46,13 @@ if (features.itinerari && data.relatedItinerary) {
 
 // Renderizza bodyText2 da markdown
 const bodyText2Html = data.bodyText2 ? await marked(data.bodyText2) : '';
+
+// Curve di livello ai lati delle fasce scure: 6 rilievi, scelti dal nome dell'articolo
+const seme = [...Astro.url.pathname.replace(/\/$/, '')].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+const curve = (salto: number) => {
+  const n = ((seme + salto) % 6) + 1;
+  return `--curve-sx: url('/pattern/curve_${n}_sx.svg'); --curve-dx: url('/pattern/curve_${n}_dx.svg')`;
+};
 ---
 
 <BaseLayout
@@ -79,7 +86,7 @@ const bodyText2Html = data.bodyText2 ? await marked(data.bodyText2) : '';
     </header>
 
     <!-- APERTURA: striscia scura con excerpt + meta -->
-    <div class="article-apertura">
+    <div class="article-apertura" style={curve(0)}>
       <div class="article-apertura-inner">
         <p class="article-apertura-excerpt">{data.excerpt}</p>
         <div class="article-apertura-meta">
@@ -107,7 +114,7 @@ const bodyText2Html = data.bodyText2 ? await marked(data.bodyText2) : '';
 
     <!-- PULL QUOTE full-bleed -->
     {data.pullQuote && (
-      <section class="article-pullquote">
+      <section class="article-pullquote" style={curve(3)}>
         <blockquote>
           <p>{data.pullQuote}</p>
         </blockquote>
@@ -436,7 +443,7 @@ const bodyText2Html = data.bodyText2 ? await marked(data.bodyText2) : '';
 
   /* APERTURA */
   .article-apertura {
-    background: var(--dark);
+    background: var(--curve-sx) left center / 560px 560px no-repeat, var(--curve-dx) right center / 560px 560px no-repeat, var(--dark);
     border-bottom: 1px solid rgba(201,185,154,0.15);
   }
   .article-apertura-inner {
@@ -672,7 +679,7 @@ const bodyText2Html = data.bodyText2 ? await marked(data.bodyText2) : '';
   .article-pullquote {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    background: var(--dark);
+    background: var(--curve-sx) left center / 560px 560px no-repeat, var(--curve-dx) right center / 560px 560px no-repeat, var(--dark);
     padding: 80px 40px;
     margin-top: 0;
     margin-bottom: 80px;
