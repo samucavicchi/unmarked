@@ -47,7 +47,7 @@ exports.handler = async (event) => {
   const fonte = String(b.fonte || 'landing').replace(/[^a-z0-9-]/gi, '').slice(0, 40) || 'landing';
 
   if (b.sito) return { statusCode: 200, body: JSON.stringify({ success: true }) }; // trappola anti-bot
-  if (!nome || !cognome) return { statusCode: 400, body: JSON.stringify({ error: 'Scrivi nome e cognome' }) };
+  if (!nome) return { statusCode: 400, body: JSON.stringify({ error: 'Scrivi il tuo nome' }) }; // cognome facoltativo dal 15/12
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { statusCode: 400, body: JSON.stringify({ error: 'Email non valida' }) };
   if (b.iscrizione !== true) return { statusCode: 400, body: JSON.stringify({ error: 'Per iscriverti spunta la prima casella' }) };
 
@@ -56,7 +56,7 @@ exports.handler = async (event) => {
   const H = { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' };
 
   try {
-    const attributes = { NOME: nome, COGNOME: cognome, FONTE: fonte, DATA_ISCRIZIONE: new Date().toISOString().slice(0, 10) };
+    const attributes = { NOME: nome, ...(cognome ? { COGNOME: cognome } : {}), FONTE: fonte, DATA_ISCRIZIONE: new Date().toISOString().slice(0, 10) };
     if (b.marketing === true) attributes.MARKETING = true; // un "no" non cancella un consenso dato prima: si revoca dal link nelle mail
     const res = await fetch('https://api.brevo.com/v3/contacts', {
       method: 'POST', headers: H,
@@ -69,7 +69,7 @@ exports.handler = async (event) => {
     // mail di benvenuto (se non parte, l'iscrizione resta valida)
     await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST', headers: H,
-      body: JSON.stringify({ sender: MITTENTE, replyTo: { email: 'hello@unmarked.it' }, to: [{ email, name: `${nome} ${cognome}` }],
+      body: JSON.stringify({ sender: MITTENTE, replyTo: { email: 'hello@unmarked.it' }, to: [{ email, name: `${nome} ${cognome}`.trim() }],
         subject: 'Sei a bordo: dal 23 dicembre la Namibia nella tua mail', htmlContent: benvenuto(nome), tags: ['namibia-benvenuto'] }),
     }).catch(() => {});
     return { statusCode: 200, body: JSON.stringify({ success: true }) };

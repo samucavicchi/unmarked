@@ -7,42 +7,55 @@ export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import hero from '../assets/articoli/namibia-deadvlei-minimal.jpg';
+import cartolina from '../assets/articoli/231011-namibia-dune-roman.jpg';
 ---
 
-<BaseLayout title="Segui la Namibia con Unmarked" description="Dal 23 dicembre al 5 gennaio, ogni sera, il diario del nostro viaggio in Namibia nella tua mail. Iscrizione gratuita." ogImage="/portfolio/namibia-cover.jpg">
+<BaseLayout title="Ogni sera, la Namibia nella tua mail · Unmarked" description="Dal 23 dicembre al 5 gennaio, ogni sera, il diario del nostro viaggio in Namibia nella tua mail. Iscrizione gratuita." ogImage="/portfolio/namibia-cover.jpg">
   <main class="nd">
     <section class="nd-hero">
       <Image src={hero} alt="Deadvlei: alberi secchi davanti alla duna rossa" widths={[900, 1600, 2400]} sizes="100vw" class="nd-img" loading="eager" />
       <div class="nd-hero-t">
         <div class="nd-kicker">Namibia in diretta · 23 dicembre – 5 gennaio</div>
-        <h1 class="nd-title">Segui la Namibia<br /><em>con Unmarked</em></h1>
+        <h1 class="nd-title">Ogni sera, la Namibia<br /><em>nella tua mail</em></h1>
+        <p class="nd-hero-sub">14 cartoline dal viaggio, gratis.</p>
+        <a class="nd-cta" href="#nd-form">Voglio le cartoline ↓</a>
       </div>
     </section>
 
     <section class="nd-body">
-      <p class="nd-sub">Iscriviti gratuitamente ad Unmarked per ricevere il diario del viaggio in Namibia e accedere a contenuti editoriali gratuiti di viaggio, presenti e futuri.</p>
-      <ul class="nd-cosa">
-        <li><b>Per 14 sere, le foto migliori della giornata</b>: e com'è andata davvero, scritto da noi.</li>
-        <li><b>Un breve video dal campo</b>: dune, canyon, strade sterrate, notti sotto le stelle.</li>
-        <li><b>Un nostro vocale</b>: la giornata raccontata a voce da Samuele e Alice.</li>
-        <li><b>La mappa</b>: dove siamo arrivati e quanta strada abbiamo fatto.</li>
-        <li><b>Al ritorno, 14 sfondi per il tuo telefono</b>: uno per ogni giorno di viaggio.</li>
-        <li><b>Gratis</b>: ti cancelli quando vuoi, con un clic.</li>
-      </ul>
-
+      <p class="nd-sub">Dal 23 dicembre, per 14 sere, ti arriva una cartolina dal nostro viaggio: le foto più belle della giornata, un video dal deserto e due righe su com'è andata davvero. È gratis: lascia la mail e vieni con noi.</p>
       <form class="nd-form" id="nd-form" novalidate>
         <div class="nd-fields">
-          <input class="nd-in" type="text" name="nome" placeholder="Nome" autocomplete="given-name" required />
-          <input class="nd-in" type="text" name="cognome" placeholder="Cognome" autocomplete="family-name" required />
+          <input class="nd-in" type="text" name="nome" placeholder="Il tuo nome" autocomplete="given-name" required />
           <input class="nd-in nd-mail" type="email" name="email" placeholder="La tua email" autocomplete="email" required />
           <input type="text" name="sito" class="nd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         </div>
         <label class="nd-ok"><input type="checkbox" name="iscrizione" required /> <span>Chiedo di iscrivermi gratuitamente ad Unmarked per ricevere via email il diario del viaggio in Namibia e, successivamente, altri contenuti editoriali gratuiti di viaggio pubblicati da Unmarked, nonché per accedere ai contenuti gratuiti disponibili nell’area riservata del sito.</span></label>
         <label class="nd-ok"><input type="checkbox" name="marketing" /> <span>Acconsento a ricevere via email comunicazioni commerciali e di marketing relative a servizi, prodotti, iniziative, progetti ed eventuali offerte promosse da Unmarked.</span></label>
-        <button class="nd-btn" type="submit">Iscriviti gratuitamente a Unmarked</button>
+        <p class="nd-priv"><a href="/privacy-iscrizione" target="_blank" rel="noopener">Informativa sulla privacy</a></p>
+        <button class="nd-btn" type="submit">Voglio le cartoline</button>
         <p class="nd-msg" id="nd-msg" role="status"></p>
-        <p class="nd-priv">I dati inseriti saranno trattati da Samuele Cavicchi, titolare di Unmarked, per gestire la tua iscrizione gratuita ad Unmarked, inviarti il diario del viaggio in Namibia, consentirti l’accesso ai contenuti gratuiti del sito e inviarti successivi contenuti editoriali gratuiti di viaggio. Solo con consenso separato utilizzeremo la tua e-mail anche per comunicazioni commerciali e di marketing. Potrai revocare i consensi in qualsiasi momento con la stessa facilità con cui li hai prestati. <a href="/privacy-iscrizione" target="_blank" rel="noopener">Informativa privacy completa</a>.</p>
       </form>
+      <h2 class="nd-h2">Cosa ti arriva ogni sera</h2>
+      <figure class="nd-card">
+        <Image src={cartolina} alt="Esempio di cartolina: una persona che cammina su una duna" widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 720px" class="nd-card-img" />
+        <figcaption>
+          <div class="nd-card-k">Giorno 4 · Sossusvlei</div>
+          <div class="nd-card-t">Sveglia prima dell'alba, su per la duna.</div>
+          <div class="nd-card-p">Le foto della giornata · il video dal campo · il vocale · la mappa del percorso</div>
+        </figcaption>
+        <div class="nd-card-es">Esempio</div>
+      </figure>
+      <ul class="nd-cosa">
+        <li><b>Per 14 sere, le foto migliori della giornata</b>: e com'è andata davvero, scritto da noi.</li>
+        <li><b>Un breve video dal campo</b>: dune, canyon, strade sterrate, notti sotto le stelle.</li>
+        <li><b>Un nostro vocale</b>: la giornata raccontata a voce da Samuele e Alice.</li>
+        <li><b>La mappa</b>: dove siamo arrivati e quanta strada abbiamo fatto.</li>
+        <li><b>Le location segrete del nostro tour</b>: i posti che non trovi sulle guide.</li>
+        <li><b>Al ritorno, 14 sfondi per il tuo telefono</b>: uno per ogni giorno di viaggio.</li>
+        <li><b>Gratis</b>: ti cancelli quando vuoi, con un clic.</li>
+      </ul>
+
 
       <section class="nd-done" id="nd-done" hidden>
         <div class="nd-kicker">Sei a bordo</div>
@@ -60,8 +73,8 @@ import hero from '../assets/articoli/namibia-deadvlei-minimal.jpg';
       f.addEventListener('submit', async function (e) {
         e.preventDefault();
         var d = new FormData(f), email = String(d.get('email') || '').trim();
-        var nome = String(d.get('nome') || '').trim(), cognome = String(d.get('cognome') || '').trim();
-        if (!nome || !cognome) { msg.textContent = 'Scrivi nome e cognome.'; return; }
+        var nome = String(d.get('nome') || '').trim(), cognome = '';
+        if (!nome) { msg.textContent = 'Scrivi il tuo nome.'; return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Controlla l’email.'; return; }
         if (!d.get('iscrizione')) { msg.textContent = 'Per iscriverti spunta la prima casella.'; return; }
         var btn = f.querySelector('button'); btn.disabled = true; msg.textContent = '';
@@ -91,8 +104,8 @@ import hero from '../assets/articoli/namibia-deadvlei-minimal.jpg';
   .nd-cosa { list-style: none; padding: 0; margin: 0 0 40px; border-top: 1px solid var(--beige); }
   .nd-cosa li { padding: 14px 0; border-bottom: 1px solid var(--beige); font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--muted); }
   .nd-cosa b { font-weight: 500; color: var(--dark); }
-  .nd-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-  .nd-mail { grid-column: 1 / -1; }
+  .nd-fields { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-bottom: 20px; }
+  .nd-form { margin-bottom: 56px; scroll-margin-top: 80px; }
   .nd-in { padding: 15px 16px; border: 1px solid var(--beige); border-radius: 3px; background: #fff; font: 300 15px 'Inter', sans-serif; color: var(--dark); outline: none; }
   .nd-in:focus { border-color: var(--terra); }
   .nd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
@@ -103,15 +116,28 @@ import hero from '../assets/articoli/namibia-deadvlei-minimal.jpg';
   .nd-btn:hover { background: var(--terra); }
   .nd-btn:disabled { opacity: .5; cursor: default; }
   .nd-msg { margin-top: 14px; font-size: 13px; color: #a4553a; min-height: 1em; }
-  .nd-priv { margin-top: 18px; font-size: 11px; font-weight: 300; line-height: 1.7; color: var(--muted); }
+  .nd-priv { margin: -4px 0 8px 28px; font-size: 11px; font-weight: 300; line-height: 1.7; color: var(--muted); }
   .nd-priv a { color: var(--terra); }
+  .nd-hero-sub { margin-top: 14px; font-size: 16px; font-weight: 300; color: #F2E6D8; }
+  .nd-cta { display: inline-block; margin-top: 22px; padding: 15px 26px; background: #C4855A; color: #fff; border-radius: 3px; font: 400 11px 'Inter', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
+  .nd-cta:hover { background: #a96d45; }
+  .nd-h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 32px; color: var(--dark); margin: 0 0 20px; }
+  .nd-card { position: relative; margin: 0 0 32px; background: #fff; border: 1px solid var(--beige); border-radius: 4px; padding: 12px 12px 18px; box-shadow: 0 10px 30px rgba(14,12,10,.08); }
+  .nd-card-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; display: block; }
+  .nd-card figcaption { padding: 16px 6px 0; }
+  .nd-card-k { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+  .nd-card-t { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--dark); line-height: 1.2; margin-bottom: 8px; }
+  .nd-card-p { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+  .nd-card-es { position: absolute; top: 22px; right: 22px; background: rgba(255,255,255,.9); color: var(--dark); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding: 5px 9px; border-radius: 2px; }
   .nd-done { padding: 20px 0; }
   .nd-done h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 40px; color: var(--dark); margin-bottom: 12px; }
   .nd-done p { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.7; }
   @media (max-width: 600px) {
-    .nd-hero { height: 58vh; min-height: 380px; }
+    .nd-hero { height: 64vh; min-height: 420px; }
+    .nd-hero-t { padding-bottom: 34px; }
     .nd-img { object-position: 50% 55%; }
     .nd-body { padding: 36px 20px 80px; }
     .nd-fields { grid-template-columns: 1fr; }
+    .nd-sub { font-size: 16px; margin-bottom: 22px; }
   }
 </style>
